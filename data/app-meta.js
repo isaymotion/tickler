@@ -3,9 +3,9 @@ window.APP_META = {
   name: 'Batch Tickler',
   short: 'Batch',
   tagline: 'Get to know your batch',
-  version: '1.24.1',
+  version: '1.25.0',
   repo: 'tickler',
-  attribution: 'App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com'
+  attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
 
 /* Other isaymotion apps, listed as the last group ("Other apps") in the menu. External links only:
