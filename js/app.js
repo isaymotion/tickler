@@ -3065,7 +3065,7 @@
       return pushMe(api, c).then(function () {
         if (opts.pushOnly) return (c.evDel || []).length ? syncEvents(api, cst()).then(function () { return null; }) : null;
         var full = cst().lastFull !== dayNum(new Date()) || !getMe();   // a device without My card looks at every card, so it can find its own
-        var info = full || opts.force ? api.getBatch(c.code).then(function (b) { if (b) cset(function (x) { x.name = b.name || x.name; x.tmdbKey = okTmdbKey(b.tmdbKey); }); }).catch(function () {}) : Promise.resolve();
+        var info = full || opts.force ? api.getBatch(c.code).then(function (b) { if (b) cset(function (x) { x.name = b.name || x.name; x.tmdbKey = okTmdbKey(b.tmdbKey); }); }).catch(function (e) { if (/timeout/.test(String(e && e.code || ''))) throw e; }) : Promise.resolve();
         return info.then(function () { return pullCards(api, cst(), full); }).then(function (r) { return syncEvents(api, cst()).then(function (n) { r.events = n; return r; }); });
       });
     }).then(function (r) {
